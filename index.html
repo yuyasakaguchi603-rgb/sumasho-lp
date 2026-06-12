@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="ja" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>スマショ — 請求書を、スマホだけで。</title>
+<meta name="description" content="スマショは、見積書・請求書・領収書の作成からPDF確認・共有、入金の管理までスマホひとつで終わらせる帳票アプリ。月10枚まで無料。iPhone対応・近日公開。">
+<meta name="theme-color" content="#00A29D">
+<meta property="og:title" content="スマショ — 請求書を、スマホだけで。">
+<meta property="og:description" content="見積・請求・領収 → PDF → 共有 → 入金管理。小さな仕事の書類を、手のひらで終わらせる。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/generated3/og-clean.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<script>document.documentElement.className="js";</script>
+<style>
+:root{
+  --bg:#EFF8F5;
+  --white:#FFFFFF;
+  --mint:#E3F3EE;
+  --mint-soft:#F1FAF7;
+  --ink:#15201F;
+  --ink-soft:#43504E;
+  --muted:#7C8A88;
+  --line:#E1EDE9;
+  --teal:#009B9B;
+  --teal-btn:#0AA39E;
+  --teal-deep:#0A6B67;
+  --peach:#EE8638;
+  --peach-soft:#FCEBDF;
+  --shadow-card:0 16px 34px -18px rgba(0,120,116,.24);
+  --shadow-lg:0 34px 64px -30px rgba(0,110,106,.34);
+  --shadow-phone:0 40px 70px -28px rgba(8,60,58,.45);
+  --r-card:24px;
+  --r-tile:16px;
+  --font:"Noto Sans JP",sans-serif;
+  --ease:cubic-bezier(.22,.61,.18,1);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+body{
+  margin:0;color:var(--ink);background:var(--bg);
+  font-family:var(--font);font-weight:500;line-height:1.85;letter-spacing:.005em;
+  overflow-x:hidden;font-feature-settings:"palt" 1;
+}
+img{display:block;max-width:100%;}
+a{color:inherit;text-decoration:none;}
+h1,h2,h3,h4,p{margin:0;}
+
+.progress{position:fixed;top:0;left:0;height:3px;width:100%;z-index:60;transform-origin:0 50%;
+  background:linear-gradient(90deg,var(--teal),var(--teal-btn));transform:scaleX(0);}
+@supports (animation-timeline: scroll()){
+  .progress{animation:grow linear both;animation-timeline:scroll(root);}
+  @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+}
+
+.shell{width:min(1180px,calc(100% - 40px));margin-inline:auto;}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;
+  background:rgba(239,248,245,.82);backdrop-filter:saturate(1.2) blur(12px);
+  border-bottom:1px solid transparent;transition:border-color .4s var(--ease),background .4s var(--ease);}
+.nav.scrolled{border-color:var(--line);background:rgba(255,255,255,.9);}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:70px;}
+.brand{display:flex;align-items:center;gap:.5rem;font-weight:900;font-size:1.5rem;color:var(--teal);letter-spacing:.01em;}
+.brand .tm{font-size:.66rem;font-weight:700;color:var(--muted);letter-spacing:.06em;align-self:flex-end;margin-bottom:.42rem;}
+.nav-links{display:none;gap:1.9rem;font-size:.88rem;color:var(--ink-soft);font-weight:700;}
+.nav-links a{position:relative;padding:.2rem 0;}
+.nav-links a::after{content:"";position:absolute;left:0;right:100%;bottom:-3px;height:2px;border-radius:2px;
+  background:var(--teal);transition:right .35s var(--ease);}
+.nav-links a:hover::after{right:0;}
+.nav-cta{display:inline-flex;align-items:center;gap:.5rem;font-weight:800;font-size:.84rem;
+  padding:.66rem 1.2rem;border-radius:999px;color:#fff;background:var(--teal-btn);
+  box-shadow:0 12px 24px -12px rgba(10,140,134,.8);transition:transform .3s var(--ease),box-shadow .3s var(--ease);}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 16px 30px -12px rgba(10,140,134,.9);}
+
+/* hero */
+.hero{position:relative;padding:clamp(2.6rem,7vw,5.5rem) 0 clamp(2rem,5vw,3.5rem);}
+.hero-grid{display:grid;gap:clamp(2rem,5vw,3.4rem);align-items:center;}
+.eyebrow{display:inline-flex;align-items:center;gap:.6rem;font-size:.78rem;font-weight:800;
+  color:var(--teal-deep);letter-spacing:.08em;background:var(--mint);
+  padding:.45rem .85rem;border-radius:999px;}
+.eyebrow .pin{width:7px;height:7px;border-radius:999px;background:var(--peach);box-shadow:0 0 0 4px var(--peach-soft);}
+.hero h1{font-weight:900;color:var(--ink);font-size:clamp(2.6rem,8.4vw,5rem);line-height:1.12;
+  letter-spacing:-.01em;margin-top:1.2rem;text-wrap:balance;}
+.hero h1 .em{color:var(--teal);position:relative;white-space:nowrap;}
+.hero h1 .em::after{content:"";position:absolute;left:-.02em;right:-.02em;bottom:.04em;height:.22em;z-index:-1;
+  background:var(--mint);border-radius:3px;}
+.hero .lead{margin-top:1.5rem;max-width:30rem;color:var(--ink-soft);font-size:clamp(1rem,2.5vw,1.14rem);
+  font-weight:500;line-height:1.95;}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin-top:2rem;}
+.btn{display:inline-flex;align-items:center;gap:.6rem;font-weight:800;font-size:.96rem;
+  padding:.95rem 1.45rem;border-radius:999px;transition:transform .35s var(--ease),box-shadow .35s var(--ease),background .3s var(--ease);}
+.btn-primary{background:var(--teal-btn);color:#fff;box-shadow:0 16px 34px -14px rgba(10,140,134,.75);}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 22px 44px -14px rgba(10,140,134,.9);background:var(--teal);}
+.btn-primary .arrow{transition:transform .35s var(--ease);}
+.btn-primary:hover .arrow{transform:translateX(4px);}
+.btn-ghost{color:var(--teal-deep);background:var(--white);border:1.5px solid var(--line);}
+.btn-ghost:hover{border-color:var(--teal);transform:translateY(-2px);}
+.hero-note{margin-top:1rem;font-size:.8rem;color:var(--muted);font-weight:600;display:flex;align-items:center;gap:.5rem;}
+.hero-note .dot{width:6px;height:6px;border-radius:999px;background:var(--teal);}
+
+.hero-visual{position:relative;}
+.hero-photo{position:relative;border-radius:var(--r-card);overflow:hidden;border:1px solid var(--line);
+  box-shadow:var(--shadow-lg);aspect-ratio:3/2;background:var(--white);}
+.hero-photo img{width:100%;height:100%;object-fit:cover;}
+.hero-phone{position:absolute;right:-.6rem;top:15%;width:min(33%,9.6rem);aspect-ratio:1206/2622;overflow:hidden;
+  border-radius:1.6rem;padding:.36rem;background:#0E1413;box-shadow:var(--shadow-phone);border:1px solid rgba(0,0,0,.4);}
+.hero-phone img{width:100%;height:100%;object-fit:cover;object-position:top center;border-radius:1.25rem;}
+.hero-tag{position:absolute;left:-.5rem;top:1.2rem;background:var(--white);border:1px solid var(--line);
+  border-radius:.9rem;padding:.55rem .85rem;box-shadow:var(--shadow-card);font-size:.76rem;font-weight:800;
+  display:flex;align-items:center;gap:.45rem;color:var(--ink);}
+.hero-tag b{color:var(--teal-deep);}
+
+/* trust strip */
+.strip{margin-top:clamp(2.5rem,6vw,4rem);background:var(--white);border-block:1px solid var(--line);overflow:hidden;}
+.strip-track{display:flex;width:max-content;white-space:nowrap;font-weight:800;font-size:1.02rem;
+  padding:.95rem 0;animation:slide 30s linear infinite;color:var(--muted);}
+.strip-track span{display:inline-flex;align-items:center;gap:2.6rem;}
+.strip-track .s{color:var(--teal);}
+.strip-track .sep{color:var(--line);}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.strip-track{animation:none;}}
+
+/* section */
+.section{padding:clamp(4rem,10vw,7.5rem) 0;}
+.kicker{display:inline-flex;align-items:center;gap:.55rem;font-size:.82rem;font-weight:800;letter-spacing:.06em;
+  color:var(--teal-deep);background:var(--mint);padding:.4rem .8rem;border-radius:999px;}
+.h2{font-weight:900;color:var(--ink);font-size:clamp(1.95rem,5.6vw,3.3rem);line-height:1.22;
+  letter-spacing:-.01em;margin-top:1.1rem;text-wrap:balance;}
+.sub{color:var(--ink-soft);max-width:34rem;margin-top:1.05rem;font-size:clamp(.98rem,2.3vw,1.08rem);line-height:1.9;}
+
+/* sticky story */
+.story{position:relative;background:var(--white);}
+.story-head{padding-top:clamp(3.5rem,8vw,6rem);}
+.story-stage{display:grid;gap:0;align-items:start;margin-top:clamp(1.5rem,4vw,2.5rem);}
+.story-visual{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center;}
+.phone{position:relative;margin-inline:auto;width:min(74vw,16.5rem);aspect-ratio:1206/2622;border-radius:2.4rem;
+  padding:.5rem;background:#0E1413;box-shadow:var(--shadow-phone);border:1px solid rgba(0,0,0,.45);}
+.phone-screen{position:relative;width:100%;height:100%;border-radius:2rem;overflow:hidden;background:var(--mint);}
+.phone-screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;
+  opacity:0;transform:scale(1.02);transition:opacity .6s var(--ease),transform .9s var(--ease);}
+.phone-screen img.is-active{opacity:1;transform:scale(1);}
+.phone-dots{position:absolute;left:50%;bottom:-2rem;transform:translateX(-50%);display:flex;gap:.5rem;}
+.phone-dots i{width:7px;height:7px;border-radius:999px;background:var(--line);transition:all .4s var(--ease);}
+.phone-dots i.on{background:var(--teal);width:22px;}
+.story-steps{display:flex;flex-direction:column;}
+.story-step{min-height:74vh;display:flex;flex-direction:column;justify-content:center;padding:2rem 0;}
+.story-step .si{display:inline-flex;width:max-content;font-size:.8rem;font-weight:800;letter-spacing:.06em;
+  color:var(--teal-deep);background:var(--mint);padding:.35rem .75rem;border-radius:999px;}
+.story-step h3{font-weight:900;font-size:clamp(1.6rem,4.4vw,2.5rem);line-height:1.3;margin-top:.8rem;letter-spacing:-.01em;}
+.story-step p{color:var(--ink-soft);margin-top:.9rem;max-width:26rem;line-height:1.95;}
+.story-step .mini{margin-top:1.3rem;display:flex;flex-wrap:wrap;gap:.5rem;}
+.story-step .mini span{font-size:.78rem;font-weight:700;color:var(--teal-deep);background:var(--mint-soft);
+  border:1px solid var(--line);padding:.4rem .75rem;border-radius:999px;}
+.story-step .si,.story-step h3,.story-step p,.story-step .mini{opacity:.32;transition:opacity .5s var(--ease);}
+.story-step.active .si,.story-step.active h3,.story-step.active p,.story-step.active .mini{opacity:1;}
+
+/* features */
+.bento{display:grid;gap:1.1rem;margin-top:clamp(2rem,5vw,3rem);}
+.tile{position:relative;background:var(--white);border:1px solid var(--line);border-radius:var(--r-card);
+  padding:1.7rem;overflow:hidden;box-shadow:var(--shadow-card);
+  transition:transform .4s var(--ease),box-shadow .4s var(--ease);}
+.tile:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);}
+.tile .ic{width:3rem;height:3rem;border-radius:var(--r-tile);display:grid;place-items:center;
+  background:var(--mint);color:var(--teal);margin-bottom:1.1rem;}
+.tile .ic svg{width:1.55rem;height:1.55rem;}
+.tile h3{font-weight:800;font-size:1.25rem;letter-spacing:-.01em;}
+.tile p{color:var(--ink-soft);margin-top:.55rem;font-size:.95rem;line-height:1.85;}
+.tile .shot{margin-top:1.3rem;border-radius:1.1rem;overflow:hidden;border:1px solid var(--line);background:#fff;
+  box-shadow:var(--shadow-card);}
+.tile .shot img{width:100%;height:clamp(13rem,26vw,17rem);object-fit:cover;object-position:top center;}
+.tile.feature{background:linear-gradient(160deg,#0AA39E,#0A7C78);border-color:transparent;color:#fff;}
+.tile.feature .ic{background:rgba(255,255,255,.18);color:#fff;}
+.tile.feature p{color:rgba(255,255,255,.85);}
+.tile.feature .shot{border-color:rgba(255,255,255,.2);}
+
+/* gallery */
+.gallery{display:grid;gap:1.1rem;margin-top:clamp(2rem,5vw,3rem);}
+.frame{border-radius:1.8rem;padding:.5rem;background:#0E1413;border:1px solid rgba(0,0,0,.45);box-shadow:var(--shadow-phone);}
+.frame img{width:100%;border-radius:1.4rem;object-fit:cover;object-position:top;aspect-ratio:1206/2622;}
+.gcap{font-size:.86rem;font-weight:800;color:var(--teal-deep);margin-top:.9rem;text-align:center;letter-spacing:.02em;}
+
+/* pricing */
+.pricing{display:grid;gap:1.1rem;margin-top:clamp(2rem,5vw,3rem);}
+.plan{background:var(--white);border:1px solid var(--line);border-radius:var(--r-card);padding:1.9rem;box-shadow:var(--shadow-card);}
+.plan .tag{display:inline-flex;font-size:.8rem;font-weight:800;letter-spacing:.04em;color:var(--teal-deep);
+  background:var(--mint);padding:.35rem .8rem;border-radius:999px;}
+.plan h3{font-weight:900;font-size:1.5rem;margin-top:.9rem;}
+.plan .price{font-weight:900;font-size:clamp(2.3rem,7vw,3.2rem);line-height:1;margin:.5rem 0 .3rem;letter-spacing:-.02em;}
+.plan .price small{font-size:1rem;font-weight:600;color:var(--muted);}
+.plan ul{list-style:none;padding:0;margin:1.3rem 0 0;display:grid;gap:.7rem;}
+.plan li{display:grid;grid-template-columns:1.4rem 1fr;gap:.5rem;color:var(--ink-soft);font-size:.95rem;align-items:start;}
+.plan li .ck{color:var(--teal);font-weight:900;}
+.plan.pro{background:linear-gradient(160deg,#0AA39E,#0A716D);border-color:transparent;color:#fff;}
+.plan.pro .tag{background:rgba(255,255,255,.16);color:#fff;}
+.plan.pro p{color:rgba(255,255,255,.82);}
+.plan.pro li{color:rgba(255,255,255,.9);}
+.plan.pro .ck{color:#FFD9B0;}
+.plan.pro .price small{color:rgba(255,255,255,.7);}
+
+/* closing */
+.closing{position:relative;border-radius:30px;overflow:hidden;margin:clamp(3rem,8vw,5.5rem) 0;
+  background:linear-gradient(155deg,#0AA39E,#0A6E6A);color:#fff;box-shadow:var(--shadow-lg);}
+.closing .bg{position:absolute;inset:0;opacity:.16;mix-blend-mode:screen;}
+.closing .bg img{width:100%;height:100%;object-fit:cover;}
+.closing-in{position:relative;padding:clamp(3rem,8vw,5.5rem) clamp(1.5rem,5vw,4rem);}
+.closing h2{font-weight:900;font-size:clamp(2rem,6vw,3.6rem);line-height:1.2;text-wrap:balance;}
+.closing p{color:rgba(255,255,255,.88);margin-top:1.1rem;max-width:32rem;line-height:1.9;}
+.closing .btn{margin-top:1.9rem;background:#fff;color:var(--teal-deep);box-shadow:0 18px 40px -18px rgba(0,0,0,.4);}
+.closing .btn:hover{transform:translateY(-2px);background:#fff;}
+
+/* footer */
+.footer{border-top:1px solid var(--line);padding:2.8rem 0 3.5rem;color:var(--muted);font-size:.85rem;background:var(--white);}
+.footer-in{display:flex;flex-wrap:wrap;gap:1.2rem;justify-content:space-between;align-items:center;}
+.footer .brand{font-size:1.2rem;}
+.footer-links{display:flex;gap:1.3rem;font-weight:700;color:var(--ink-soft);}
+
+/* reveal */
+.js .reveal{opacity:0;transform:translateY(30px);transition:opacity .85s var(--ease),transform .85s var(--ease);}
+.js .reveal.in{opacity:1;transform:none;}
+.js .reveal.d1{transition-delay:.08s;}
+.js .reveal.d2{transition-delay:.16s;}
+.js .reveal.d3{transition-delay:.24s;}
+@media (prefers-reduced-motion:reduce){
+  .js .reveal{opacity:1!important;transform:none!important;}
+  html{scroll-behavior:auto;}
+}
+
+/* responsive */
+@media (min-width:760px){
+  .nav-links{display:flex;}
+  .hero-grid{grid-template-columns:1.05fr .95fr;}
+  .strip-track{font-size:1.18rem;}
+  .bento{grid-template-columns:repeat(6,1fr);}
+  .bento .b-wide{grid-column:span 4;}
+  .bento .b-tall{grid-column:span 2;grid-row:span 2;}
+  .bento .b-norm{grid-column:span 2;}
+  .gallery{grid-template-columns:repeat(3,1fr);}
+  .pricing{grid-template-columns:1fr 1fr;}
+}
+@media (min-width:960px){
+  .story-stage{grid-template-columns:.92fr 1.08fr;gap:clamp(2rem,5vw,4rem);}
+  .story-visual{order:1;}
+  .story-steps{order:2;}
+}
+@media (max-width:959px){
+  .story-visual{position:sticky;top:58px;height:auto;display:block;padding:1.1rem 0;}
+  .phone{width:min(44vw,11rem);}
+  .phone-dots{bottom:-1.6rem;}
+  .story-steps{margin-top:2rem;}
+  .story-step{min-height:58vh;}
+}
+@media (max-width:759px){
+  .hero-photo{aspect-ratio:4/3;}
+  .hero-phone{width:min(40%,8.4rem);top:26%;right:.2rem;}
+  .hero-tag{font-size:.68rem;top:.7rem;left:.2rem;padding:.5rem .7rem;}
+}
+</style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="shell nav-in">
+    <a class="brand" href="#top">スマショ<span class="tm">for iPhone</span></a>
+    <nav class="nav-links" aria-label="ページ内">
+      <a href="#flow">使い方</a>
+      <a href="#features">できること</a>
+      <a href="#screens">画面</a>
+      <a href="#pricing">料金</a>
+    </nav>
+    <a class="nav-cta" href="#pricing">無料ではじめる</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero shell">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow reveal"><span class="pin"></span> iOS 帳票アプリ ／ 見積・請求・領収</span>
+        <h1 class="reveal d1">請求書を、<br><span class="em">スマホだけで。</span></h1>
+        <p class="lead reveal d2">見積書・請求書・領収書の作成から、PDFの確認・共有、入金の管理まで。パソコンを開かなくても、書類づくりは手のひらで終わります。</p>
+        <div class="hero-cta reveal d3">
+          <a class="btn btn-primary" href="#pricing">無料ではじめる <span class="arrow">→</span></a>
+          <a class="btn btn-ghost" href="#flow">使い方を見る</a>
+        </div>
+        <p class="hero-note reveal d3"><span class="dot"></span> App Store 近日公開・iPhone対応／月10枚まで無料</p>
+      </div>
+      <div class="hero-visual reveal d2">
+        <figure class="hero-photo">
+          <img src="assets/generated3/hero-clean.png" alt="明るい机の上で帳票アプリを開いたスマートフォン" width="1271" height="847">
+        </figure>
+        <div class="hero-tag">作成 → PDF → 共有 → <b>入金まで</b></div>
+        <figure class="hero-phone">
+          <img src="assets/screens/01-home.png" alt="スマショのホーム画面" width="1206" height="2622" loading="lazy">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- STRIP -->
+  <div class="strip" aria-hidden="true">
+    <div class="strip-track">
+      <span><b class="s">見積書</b><span class="sep">/</span><b class="s">請求書</b><span class="sep">/</span><b class="s">領収書</b><span class="sep">/</span><b class="s">PDFプレビュー</b><span class="sep">/</span><b class="s">かんたん共有</b><span class="sep">/</span><b class="s">入金todo</b><span class="sep">/</span><b class="s">よく使う明細</b><span class="sep">/</span><b class="s">電子印</b><span class="sep">/</span></span>
+      <span><b class="s">見積書</b><span class="sep">/</span><b class="s">請求書</b><span class="sep">/</span><b class="s">領収書</b><span class="sep">/</span><b class="s">PDFプレビュー</b><span class="sep">/</span><b class="s">かんたん共有</b><span class="sep">/</span><b class="s">入金todo</b><span class="sep">/</span><b class="s">よく使う明細</b><span class="sep">/</span><b class="s">電子印</b><span class="sep">/</span></span>
+    </div>
+  </div>
+
+  <!-- STORY -->
+  <section class="story" id="flow">
+    <div class="shell story-head reveal">
+      <span class="kicker">FLOW ／ 使い方</span>
+      <h2 class="h2">作成から入金まで、<br>指の流れだけで。</h2>
+      <p class="sub">スクロールするほど、画面が次のステップへ。スマショの中で起きていることを、そのまま追えます。</p>
+    </div>
+    <div class="shell story-stage">
+      <div class="story-visual">
+        <div class="phone">
+          <div class="phone-screen">
+            <img data-i="0" class="is-active" src="assets/screens/01-home.png" alt="ホーム画面">
+            <img data-i="1" src="assets/screens/02-create-flow.png" alt="請求書の作成フロー">
+            <img data-i="2" src="assets/screens/03-pdf-preview.png" alt="PDFプレビュー">
+            <img data-i="3" src="assets/screens/04-payment-todo.png" alt="入金todo">
+          </div>
+          <div class="phone-dots"><i class="on"></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+      <div class="story-steps">
+        <article class="story-step active" data-i="0">
+          <span class="si">STEP 01</span>
+          <h3>つくる書類を、選ぶ。</h3>
+          <p>ホームから見積書・請求書・領収書をタップするだけ。今月あと何枚つくれるかも、ひと目で分かります。</p>
+          <div class="mini"><span>見積書</span><span>請求書</span><span>領収書</span></div>
+        </article>
+        <article class="story-step" data-i="1">
+          <span class="si">STEP 02</span>
+          <h3>順番に、入力する。</h3>
+          <p>宛先 → 明細 → 確認 → 送信の4ステップ。いま入力している場所がステップ表示で分かるから、迷わず進めます。宛先マスタやよく使う明細から呼び出せば、入力はもっと最小限に。</p>
+          <div class="mini"><span>宛先マスタ</span><span>よく使う明細</span><span>自動計算</span></div>
+        </article>
+        <article class="story-step" data-i="2">
+          <span class="si">STEP 03</span>
+          <h3>PDFで、確認する。</h3>
+          <p>送る前に仕上がりのPDFをプレビュー。金額や明細をチェックしてから、そのまま共有・書き出しへ進めます。送り直しのムダを減らせます。</p>
+          <div class="mini"><span>PDFプレビュー</span><span>共有・書き出し</span></div>
+        </article>
+        <article class="story-step" data-i="3">
+          <span class="si">STEP 04</span>
+          <h3>入金を、見失わない。</h3>
+          <p>請求したら入金todoへ。未入金・入金済みのタブで、誰からいくら入金予定かを一覧で管理。回収の抜けを防ぎます。</p>
+          <div class="mini"><span>未入金 / 入金済み</span><span>月別の集計</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section shell" id="features">
+    <div class="reveal">
+      <span class="kicker">FEATURES ／ できること</span>
+      <h2 class="h2">必要な機能だけを、<br>気持ちよく。</h2>
+      <p class="sub">毎日の小さな書類仕事のために。多機能で迷わせず、よく使う動作にまっすぐ手が届く構成にしています。</p>
+    </div>
+
+    <div class="bento">
+      <article class="tile b-wide reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3"/><path d="M14 3h7v7"/><path d="M21 3l-9 9"/></svg></div>
+        <h3>見積 → 請求 → 領収を、引き継ぐ</h3>
+        <p>同じ案件の中で、見積書から請求書・領収書へ。宛先や明細を引き継いで作れるので、同じ内容を打ち直す手間がありません。もちろん単独の作成にも対応。</p>
+      </article>
+      <article class="tile b-norm reveal d1">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v6l9 4 9-4V7"/></svg></div>
+        <h3>よく使う明細</h3>
+        <p>名前・単価・単位・税率を登録すれば、明細入力でワンタップ呼び出し。</p>
+      </article>
+      <article class="tile feature b-tall reveal d2">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 12l3 3 5-6"/></svg></div>
+        <h3>案件ごとに、まとめて管理</h3>
+        <p>「この現場・この取引」の見積・請求・領収を1つの案件に。あとから見返すときも、案件を開けば全部そろっています。</p>
+        <figure class="shot"><img src="assets/screens/05-projects.png" alt="案件一覧画面" loading="lazy"></figure>
+      </article>
+      <article class="tile b-norm reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3>入金todo</h3>
+        <p>請求したら、入金予定が自動で残る。回収の抜けを防ぎます。</p>
+      </article>
+      <article class="tile b-norm reveal d1">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 7.7l5.4-.8L12 2z"/></svg></div>
+        <h3>電子印（角印）</h3>
+        <p>印影を撮って背景を透過。PDFにそのまま押印できます。</p>
+      </article>
+      <article class="tile b-wide reveal d1">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
+        <h3>自社情報・インボイス番号も、まとめて反映</h3>
+        <p>会社名・住所・振込先・登録番号を一度設定すれば、毎回の書類に自動で反映。よく使う明細やマスタと組み合わせて、入力をどんどん短くしていけます。</p>
+        <figure class="shot"><img src="assets/screens/06-item-presets.png" alt="よく使う明細の登録画面" loading="lazy"></figure>
+      </article>
+    </div>
+  </section>
+
+  <!-- SCREENS -->
+  <section class="section shell" id="screens">
+    <div class="reveal">
+      <span class="kicker">SCREENS ／ 画面</span>
+      <h2 class="h2">小さな画面でも、<br>次の一手が分かる。</h2>
+      <p class="sub">実際のアプリ画面です。スマホ幅でも入力場所が分かりやすく、確認や共有まで迷わず進めます。</p>
+    </div>
+    <div class="gallery">
+      <figure class="reveal"><div class="frame"><img src="assets/screens/02-create-flow.png" alt="請求書の作成フロー" loading="lazy"></div><figcaption class="gcap">作成 — 入力はステップで</figcaption></figure>
+      <figure class="reveal d1"><div class="frame"><img src="assets/screens/03-pdf-preview.png" alt="PDFプレビュー" loading="lazy"></div><figcaption class="gcap">確認 — 送る前にPDFで</figcaption></figure>
+      <figure class="reveal d2"><div class="frame"><img src="assets/screens/04-payment-todo.png" alt="入金todo" loading="lazy"></div><figcaption class="gcap">入金 — todoで取りこぼさない</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="section shell" id="pricing">
+    <div class="reveal">
+      <span class="kicker">PRICING ／ 料金</span>
+      <h2 class="h2">まずは無料で。<br>必要になったら、Pro。</h2>
+      <p class="sub">無料枠は毎月10枚。個人事業・副業・小さなチームが、つくる量に合わせて始められます。</p>
+    </div>
+    <div class="pricing">
+      <article class="plan reveal">
+        <span class="tag">Free</span>
+        <div class="price">月10枚 <small>/ 無料</small></div>
+        <p style="color:var(--ink-soft)">運用を試したい月、発行が少ない月に。</p>
+        <ul>
+          <li><span class="ck">✓</span><span>見積書・請求書・領収書の作成</span></li>
+          <li><span class="ck">✓</span><span>PDFプレビューと共有・書き出し</span></li>
+          <li><span class="ck">✓</span><span>入金todo・案件管理・各種マスタ</span></li>
+          <li><span class="ck">✓</span><span>電子印（角印）の作成</span></li>
+        </ul>
+      </article>
+      <article class="plan pro reveal d1">
+        <span class="tag">Pro</span>
+        <div class="price">準備中</div>
+        <p>発行枚数が増えた月、続けて書類を出す方へ。</p>
+        <ul>
+          <li><span class="ck">✓</span><span>無料枠（月10枚）を超えた発行</span></li>
+          <li><span class="ck">✓</span><span>継続利用しやすいプラン</span></li>
+          <li><span class="ck">✓</span><span>今後のテンプレート強化に対応予定</span></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- CLOSING -->
+  <section class="shell">
+    <div class="closing reveal">
+      <div class="bg"><img src="assets/generated3/og-clean.png" alt=""></div>
+      <div class="closing-in">
+        <h2>書類づくりを、<br>今日からスマホに。</h2>
+        <p>見積から入金管理まで、ぜんぶ手のひらの中で。スマショは、小さな仕事の事務作業を軽くするための帳票アプリです。</p>
+        <a class="btn" href="#top">無料ではじめる →</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="shell footer-in">
+    <a class="brand" href="#top">スマショ<span class="tm">for iPhone</span></a>
+    <div class="footer-links">
+      <a href="#flow">使い方</a>
+      <a href="#features">できること</a>
+      <a href="#pricing">料金</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+      <a href="terms.html">利用規約</a>
+    </div>
+    <p>© スマショ ／ App Store 公開準備中</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav');
+  var onScroll=function(){ nav.classList.toggle('scrolled', window.scrollY>8); };
+  onScroll(); window.addEventListener('scroll',onScroll,{passive:true});
+
+  if('IntersectionObserver' in window){
+    var ro=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); ro.unobserve(e.target);} });
+    },{threshold:.14,rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('.reveal').forEach(function(el){ ro.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+
+  var steps=[].slice.call(document.querySelectorAll('.story-step'));
+  var imgs=[].slice.call(document.querySelectorAll('.phone-screen img'));
+  var dots=[].slice.call(document.querySelectorAll('.phone-dots i'));
+  var current=-1;
+  function setActive(i){
+    if(i===current) return; current=i;
+    imgs.forEach(function(im){ im.classList.toggle('is-active', +im.dataset.i===i); });
+    dots.forEach(function(d,di){ d.classList.toggle('on', di===i); });
+    steps.forEach(function(s){ s.classList.toggle('active', +s.dataset.i===i); });
+  }
+  function pickStep(){
+    if(!steps.length) return;
+    var vc=window.innerHeight/2, best=0, bestd=Infinity;
+    steps.forEach(function(s){
+      var r=s.getBoundingClientRect(), c=r.top+r.height/2, d=Math.abs(c-vc);
+      if(d<bestd){ bestd=d; best=+s.dataset.i; }
+    });
+    setActive(best);
+  }
+  var ticking=false;
+  function onStep(){ if(!ticking){ ticking=true; requestAnimationFrame(function(){ pickStep(); ticking=false; }); } }
+  window.addEventListener('scroll', onStep, {passive:true});
+  window.addEventListener('resize', onStep, {passive:true});
+  pickStep();
+})();
+</script>
+</body>
+</html>
